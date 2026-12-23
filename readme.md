@@ -23,6 +23,12 @@
 
 要在浏览器中试用，执行 `flutter run -d chrome`。构建静态站点时执行 `flutter build web --release --no-web-resources-cdn`，再用 HTTP 服务打开 `build/web/`。
 
+## 构建 Android 调试包
+
+本项目使用 Gradle 8.12，构建时请使用 JDK 17。安装 Android SDK 后，运行 `flutter doctor -v` 检查 Flutter 实际使用的 Java 版本。若指向 JDK 25，先把 `JAVA_HOME` 设为 JDK 17 安装目录，再运行 `flutter config --jdk-dir="$JAVA_HOME"`。这项设置会影响同一用户的其他 Flutter 项目。
+
+运行 `flutter build apk --debug`，生成文件位于 `build/app/outputs/flutter-apk/app-debug.apk`。调试包只用于本地验证，发布前还需配置应用标识和正式签名。
+
 ## 技术栈
 
 - Flutter

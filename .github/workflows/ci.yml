@@ -43,5 +43,12 @@ jobs:
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
+      - name: 配置 Gradle 8.12 兼容的 JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: 指定 Flutter 使用的 JDK
+        run: flutter config --jdk-dir="$JAVA_HOME"
       - name: 构建 Android 调试包
         run: flutter build apk --debug
