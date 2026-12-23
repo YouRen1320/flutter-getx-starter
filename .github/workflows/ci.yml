@@ -25,3 +25,5 @@ jobs:
         run: flutter pub get
       - name: 静态分析
         run: flutter analyze
+      - name: 验证首页路由和计数交互
+        run: flutter test --no-pub

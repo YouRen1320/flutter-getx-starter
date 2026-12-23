@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
   AppTheme._();
@@ -10,10 +10,7 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
       useMaterial3: true,
       scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-      appBarTheme: const AppBarTheme(
-        centerTitle: true,
-        elevation: 0,
-      ),
+      appBarTheme: const AppBarThemeData(centerTitle: true, elevation: 0),
     );
   }
 }

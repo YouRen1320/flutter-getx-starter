@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'bindings/initial_binding.dart';
 import 'core/theme/app_theme.dart';
@@ -17,7 +17,10 @@ class MyApp extends StatelessWidget {
       initialBinding: InitialBinding(),
       initialRoute: AppRoutes.home,
       getPages: AppPages.pages,
-      theme: AppTheme.light,
+      // GetX 4 owns navigation. Its built-in theme uses the old Flutter types.
+      localizationsDelegates: const [DefaultMaterialLocalizations.delegate],
+      builder: (context, child) =>
+          Theme(data: AppTheme.light, child: child ?? const SizedBox.shrink()),
     );
   }
 }

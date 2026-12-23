@@ -6,7 +6,16 @@
 
 这是用于新项目起步的轻量模板，包含示例 Home 模块、路由、依赖注入与网络封装。`lib/app/core/constants/api_constants.dart` 中的 `https://example.com/api` 是占位地址，接入真实接口前请替换并检查数据模型。
 
-需要满足 `pubspec.yaml` 声明的 Dart `>=3.3.0 <4.0.0`。仓库包含多平台工程文件，各平台仍需配置本地工具链并分别验证；工程目录存在不代表已经通过真机验收。
+当前模板要求 Flutter 3.47 及以上、Dart 3.13 至 4.0 之前的版本。已在 Flutter 3.50.4 上运行静态分析与首页组件测试。各平台的真机表现还需要分别验证。
+
+## 第一次运行
+
+安装依赖后执行 `flutter run`，点击首页的「点击计数 · 0」。数字应更新为 1。这个例子不需要启动后端。
+
+- [路由配置](lib/app/routes/app_pages.dart)为首页注册绑定，[HomeBinding](lib/app/modules/home/bindings/home_binding.dart)按需创建控制器。
+- [首页](lib/app/modules/home/views/home_view.dart)使用 `Obx` 订阅计数。修改 [HomeController](lib/app/modules/home/controllers/home_controller.dart) 中的状态即可刷新按钮。
+- [应用入口](lib/app/app.dart)保留 GetX 4 的导航，在 `builder` 中应用独立 `material_ui` 包的主题，并注册对应的本地化委托。这样可以避免把新主题传给仍使用旧 Material 类型的参数。
+- [组件测试](test/home_test.dart)从应用入口启动，验证路由注入与点击结果。
 
 ## 技术栈
 
@@ -30,10 +39,8 @@ flutter-getx-starter/
 │     │  └─ theme/
 │     │     └─ app_theme.dart     # 全局主题
 │     ├─ data/
-│     │  ├─ models/
-│     │  │  └─ home_model.dart    # 示例实体
-│     │  └─ providers/
-│     │     └─ home_provider.dart # 示例数据提供层
+│     │  └─ models/
+│     │     └─ home_model.dart    # 示例实体
 │     ├─ modules/
 │     │  └─ home/
 │     │     ├─ views/
@@ -47,10 +54,10 @@ flutter-getx-starter/
 │     │  └─ app_routes.dart       # 路由常量
 │     ├─ services/
 │     │  └─ app_service.dart      # 全局服务示例
-│     ├─ utils/
-│     │  └─ http.dart             # Dio 封装
-│     └─ widgets/
-│        └─ primary_button.dart   # 全局复用组件示例
+│     └─ utils/
+│        └─ http.dart             # Dio 封装
+├─ test/
+│  └─ home_test.dart              # 路由与计数交互
 ├─ pubspec.yaml                   # 项目依赖声明
 └─ readme.md
 ```
@@ -70,12 +77,13 @@ flutter-getx-starter/
 - `AppPages` / `AppRoutes` 命名路由
 - Dio 基础封装
 - Home 模块示例
-- 一个全局按钮组件示例
+- 首页计数交互与组件测试
 
 常用命令：
 
 ```bash
 flutter pub get
 flutter analyze
+flutter test
 flutter run
 ```
