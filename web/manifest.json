@@ -1,12 +1,11 @@
 {
-    "name": "flutter_ui_template",
-    "short_name": "flutter_ui_template",
+    "name": "GetX 计数示例 · Flutter 应用起步模板",
+    "short_name": "GetX 计数示例",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#2563EB",
+    "theme_color": "#2563EB",
+    "description": "点击按钮，观察 GetX 控制器如何更新 Flutter 首页。",
     "prefer_related_applications": false,
     "icons": [
         {
