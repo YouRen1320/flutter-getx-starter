@@ -17,7 +17,7 @@
 ## 目录结构
 
 ```text
-Flutter-Ui/
+flutter-getx-starter/
 ├─ lib/
 │  ├─ main.dart                   # 应用入口
 │  └─ app/
