@@ -25,7 +25,7 @@
 
 ## 构建 Android 调试包
 
-本项目使用 Gradle 8.12，构建时请使用 JDK 17。安装 Android SDK 后，运行 `flutter doctor -v` 检查 Flutter 实际使用的 Java 版本。若指向 JDK 25，先把 `JAVA_HOME` 设为 JDK 17 安装目录，再运行 `flutter config --jdk-dir="$JAVA_HOME"`。这项设置会影响同一用户的其他 Flutter 项目。
+Android 工程采用 Flutter 3.50.4 模板的 Gradle 9.5.0、Android Gradle Plugin 9.3.1 和 Kotlin 2.4.20，持续集成使用 JDK 17。安装 Android SDK 后，运行 `flutter doctor -v` 检查 Flutter 实际使用的 Java 版本。如需与持续集成保持一致，先把 `JAVA_HOME` 设为 JDK 17 安装目录，再运行 `flutter config --jdk-dir="$JAVA_HOME"`。这项设置会影响同一用户的其他 Flutter 项目。
 
 运行 `flutter build apk --debug`，生成文件位于 `build/app/outputs/flutter-apk/app-debug.apk`。调试包只用于本地验证，发布前还需配置应用标识和正式签名。
 
