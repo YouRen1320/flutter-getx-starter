@@ -6,7 +6,7 @@
 
 这是用于新项目起步的轻量模板，包含示例 Home 模块、路由、依赖注入与网络封装。`lib/app/core/constants/api_constants.dart` 中的 `https://example.com/api` 是占位地址，接入真实接口前请替换并检查数据模型。
 
-当前模板要求 Flutter 3.47 及以上、Dart 3.13 至 4.0 之前的版本。已在 Flutter 3.50.4 上运行静态分析与首页组件测试。各平台的真机表现还需要分别验证。
+当前模板要求 Flutter 3.47 及以上、Dart 3.13 至 4.0 之前的版本。已在 Flutter 3.50.4 上通过静态分析、首页组件测试和 Web 生产构建，并在 Chrome 中验证计数交互。Android 和 iOS 真机仍需单独验收。
 
 ## 第一次运行
 
@@ -16,6 +16,18 @@
 - [首页](lib/app/modules/home/views/home_view.dart)使用 `Obx` 订阅计数。修改 [HomeController](lib/app/modules/home/controllers/home_controller.dart) 中的状态即可刷新按钮。
 - [应用入口](lib/app/app.dart)保留 GetX 4 的导航，在 `builder` 中应用独立 `material_ui` 包的主题，并注册对应的本地化委托。这样可以避免把新主题传给仍使用旧 Material 类型的参数。
 - [组件测试](test/home_test.dart)从应用入口启动，验证路由注入与点击结果。
+
+## 验证不同窗口尺寸
+
+运行 `flutter test test/home_test.dart`。第二个测试把字号放大到两倍，从 320 × 568 竖屏切到 568 × 320 横屏，再扩大到 1280 × 800。每次调整窗口后点击一次，计数应依次变为 1、2、3。这个检查可以发现按钮被遮挡或布局变化后计数重置的问题。
+
+要在浏览器中试用，执行 `flutter run -d chrome`。构建静态站点时执行 `flutter build web --release --no-web-resources-cdn`，再用 HTTP 服务打开 `build/web/`。
+
+## 构建 Android 调试包
+
+Android 工程采用 Flutter 3.50.4 模板的 Gradle 9.5.0、Android Gradle Plugin 9.3.1 和 Kotlin 2.4.20，持续集成使用 JDK 17。安装 Android SDK 后，运行 `flutter doctor -v` 检查 Flutter 实际使用的 Java 版本。如需与持续集成保持一致，先把 `JAVA_HOME` 设为 JDK 17 安装目录，再运行 `flutter config --jdk-dir="$JAVA_HOME"`。这项设置会影响同一用户的其他 Flutter 项目。
+
+运行 `flutter build apk --debug`，生成文件位于 `build/app/outputs/flutter-apk/app-debug.apk`。调试包只用于本地验证，发布前还需配置应用标识和正式签名。
 
 ## 技术栈
 
